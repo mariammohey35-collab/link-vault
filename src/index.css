@@ -1,33 +1,38 @@
 @import "tailwindcss";
 
-/* ===== Design Tokens: المكان المركزي الوحيد للقيم ===== */
 @theme {
-  /* Colors */
-  --color-primary: #4f46e5;
-  --color-primary-hover: #4338ca;
-  --color-secondary: #0ea5e9;
-  --color-background: #f8fafc;
-  --color-surface: #ffffff;
-  --color-text: #0f172a;
-  --color-text-muted: #64748b;
-  --color-border: #e2e8f0;
-  --color-success: #16a34a;
-  --color-danger: #dc2626;
+  /* Colors (dark theme from Figma) */
+  --color-background: #020618;
+  --color-surface: #0f172b;
+  --color-field: #1d293d;
+  --color-border: #314158;
+  --color-text: #ffffff;
+  --color-text-muted: #90a1b9;
+  --color-primary: #ffffff;
+  --color-primary-hover: #e2e8f0;
+  --color-on-primary: #020618;
+  --color-accent: #51a2ff;
+  --color-success: #05df72;
 
-  /* Border radius */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 1rem;
+  /* Radius */
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
 
-  /* Fonts */
+  /* Font */
   --font-sans: "Inter", system-ui, sans-serif;
-  --text-body: 1rem;
-  --text-heading: 1.875rem;
+  --text-label: 0.75rem;
   --text-small: 0.875rem;
+  --text-heading: 1.875rem;
 
   /* Spacing */
-  --spacing-section: 3rem;
+  --spacing-tiny: 0.25rem;
+  --spacing-tight: 0.5rem;
+  --spacing-field: 0.75rem;
   --spacing-card: 1.5rem;
+  --spacing-section: 3rem;
+
+  /* Container width */
+  --container-auth: 28rem;
 }
 
 body {
