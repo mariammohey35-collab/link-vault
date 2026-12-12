@@ -1,7 +1,9 @@
+import { useState } from 'react'
 import { useFormik } from 'formik'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { FiLogIn, FiMail, FiShield } from 'react-icons/fi'
 import {
+  Alert,
   AuthFooter,
   AuthHeader,
   Button,
@@ -12,12 +14,30 @@ import {
   PasswordInput,
   SocialButtons,
 } from '../../components/ui'
+import { login } from '../../services/authService'
+import { useAuthStore } from '../../store/authStore'
+import getErrorMessage from '../../utils/getErrorMessage'
+import { getFieldError } from '../../utils/formHelpers'
+import { loginSchema } from '../../utils/validationSchemas'
 
 export default function Login() {
+  const navigate = useNavigate()
+  const { state } = useLocation()
+  const setAccessToken = useAuthStore((s) => s.setAccessToken)
+  const [apiError, setApiError] = useState('')
+
   const formik = useFormik({
     initialValues: { email: '', password: '', remember: false },
-    onSubmit: (values) => {
-      console.log(values)
+    validationSchema: loginSchema,
+    onSubmit: async (values) => {
+      setApiError('')
+      try {
+        const res = await login({ email: values.email, password: values.password })
+        setAccessToken(res.accessToken)
+        navigate('/home', { replace: true })
+      } catch (error) {
+        setApiError(getErrorMessage(error))
+      }
     },
   })
 
@@ -31,6 +51,9 @@ export default function Login() {
       />
 
       <FormCard onSubmit={formik.handleSubmit}>
+        {state?.message && !apiError && <Alert type="success">{state.message}</Alert>}
+        {apiError && <Alert type="error">{apiError}</Alert>}
+
         <Input
           label="Email address"
           icon={FiMail}
@@ -39,6 +62,8 @@ export default function Login() {
           placeholder="you@example.com"
           value={formik.values.email}
           onChange={formik.handleChange}
+          onBlur={formik.handleBlur}
+          error={getFieldError(formik, 'email')}
         />
 
         <PasswordInput
@@ -47,6 +72,8 @@ export default function Login() {
           placeholder="••••••••"
           value={formik.values.password}
           onChange={formik.handleChange}
+          onBlur={formik.handleBlur}
+          error={getFieldError(formik, 'password')}
           labelAction={
             <Link to="/forget-password" className="text-accent">
               Forgot password?
@@ -62,7 +89,7 @@ export default function Login() {
           Remember me on this device
         </Checkbox>
 
-        <Button type="submit" icon={FiLogIn}>
+        <Button type="submit" icon={FiLogIn} loading={formik.isSubmitting}>
           Sign In
         </Button>
 
