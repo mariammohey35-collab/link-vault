@@ -1,0 +1,1 @@
+export const getFieldError = (formik, name) => formik.touched[name] && formik.errors[name]
