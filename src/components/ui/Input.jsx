@@ -1,4 +1,4 @@
-export default function Input({ label, icon: Icon, rightElement, labelAction, ...props }) {
+export default function Input({ label, icon: Icon, rightElement, labelAction, error, ...props }) {
   return (
     <div className="flex flex-col gap-tight">
       <div className="flex items-center justify-between">
@@ -8,7 +8,11 @@ export default function Input({ label, icon: Icon, rightElement, labelAction, ..
         {labelAction && <span className="text-label">{labelAction}</span>}
       </div>
 
-      <div className="flex items-center gap-tight rounded-lg border border-border bg-field px-field focus-within:border-accent">
+      <div
+        className={`flex items-center gap-tight rounded-lg border bg-field px-field ${
+          error ? 'border-danger' : 'border-border focus-within:border-accent'
+        }`}
+      >
         {Icon && <Icon className="text-text-muted" />}
         <input
           id={props.name}
@@ -17,6 +21,8 @@ export default function Input({ label, icon: Icon, rightElement, labelAction, ..
         />
         {rightElement}
       </div>
+
+      {error && <p className="text-label text-danger">{error}</p>}
     </div>
   )
 }
